@@ -10,11 +10,14 @@ import (
 type cliCommand struct {
 	name string
 	description string
-	callback func(*config) error
+	callback func(*config, ...string) error
 }
 
 type config struct {
 	commands map[string]cliCommand
+	Next string
+	Previous string
+	Pokedex map[string]Pokemon
 
 }
 
@@ -28,8 +31,6 @@ func cleanInput(text string) []string {
 func startRepl(cfg *config) {
 
 	scanner := bufio.NewScanner(os.Stdin)
-
-	
 
 	for {
 		fmt.Print("Pokedex > ")
@@ -46,7 +47,7 @@ func startRepl(cfg *config) {
 		}
 
 		commandName := words[0]
-
+		args := words[1:]
 		command, exists := cfg.commands[commandName]
 
 		if !exists {
@@ -54,7 +55,7 @@ func startRepl(cfg *config) {
 			continue
 		}
 
-		err := command.callback(cfg)
+		err := command.callback(cfg, args...)
 
 		if err != nil {
 			fmt.Println(err)

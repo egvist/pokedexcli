@@ -5,9 +5,9 @@ import (
 )
 
 
-func commandHelp(cfg *config) error{
+func commandHelp(cfg *config, args ...string) error{
 	fmt.Println("Welcome to the Pokedex!")
-	fmt.Println("Usage:\n")
+	fmt.Println("Usage:")
 
 
 	for _, command := range cfg.commands {
